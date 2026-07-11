@@ -728,7 +728,7 @@ try{
 
 $("modeNote").innerHTML = demoMode
   ? "⚠ Firebase config abhi nahi lagi — <strong>demo mode</strong> active hai.<br>Register kiye hue users sirf is session tak rahenge. Code me <span class=\"mono\">firebaseConfig</span> paste karke real storage on karein."
-  : "🔥 Firebase connected — accounts securely stored";
+  : "🔒 Secure Sign-In — Your Account Data Is Protected";
 if(!demoMode) $("modeNote").classList.add("fb");
 
 /* ---------- tabs ---------- */
@@ -756,15 +756,15 @@ const validEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 
 function fbError(err){
   const map = {
-    "auth/email-already-in-use": "Ye email pehle se registered hai — Sign in tab se login karein.",
-    "auth/invalid-email":        "Email ka format sahi nahi hai.",
-    "auth/weak-password":        "Password kam az kam 6 characters ka hona chahiye.",
-    "auth/user-not-found":       "Is email ka koi account nahi mila — pehle Register karein.",
-    "auth/wrong-password":       "Password ghalat hai — dobara try karein.",
-    "auth/invalid-credential":   "Email ya password ghalat hai — dobara try karein.",
-    "auth/too-many-requests":    "Bohat zyada attempts — thodi der baad try karein.",
-    "auth/operation-not-allowed":"Firebase Console me Email/Password sign-in method enable karein (Build → Authentication → Sign-in method).",
-    "auth/network-request-failed":"Internet connection check karein."
+    "auth/email-already-in-use": "This Email Is Already Registered — Please Sign In.",
+    "auth/invalid-email":        "The Email Format Is Incorrect.",
+    "auth/weak-password":        "The Password Must Be At Least 6 Characters Long.",
+    "auth/user-not-found":       "No Account Found For This Email — Please Register First.",
+    "auth/wrong-password":       "Password Incorrect! Try again",
+    "auth/invalid-credential":   "Email or Password Incorrect, Try Again",
+    "auth/too-many-requests":    "Too Many Attempts — Try Again Later..",
+    "auth/operation-not-allowed":"Enable the Email/Password sign-in method in the Firebase Console (Build → Authentication → Sign-in method).",
+    "auth/network-request-failed":"Check The Internet Connection"
   };
   return map[err.code] || ("Error: " + (err.message || err.code || "unknown"));
 }
