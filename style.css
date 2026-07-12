@@ -227,3 +227,40 @@ body.entering main{animation:appIn .6s ease both}
 }
 #printArea{display:none}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
+
+/* data error banner */
+#dataBanner{display:flex;align-items:center;gap:14px;justify-content:space-between;
+  background:var(--open-bg);color:var(--open);border:1.5px solid var(--open);
+  border-radius:10px;padding:13px 16px;margin-bottom:20px;font-size:14px;font-weight:600;line-height:1.5}
+#dataBanner button{flex:none;background:none;border:none;color:var(--open);font-size:16px;font-weight:700;cursor:pointer;padding:2px 6px}
+
+/* ==================== RESPONSIVE / MOBILE ==================== */
+@media(max-width:720px){
+  /* header: logo + user chip on row 1, full-width nav on row 2 */
+  .bar{height:auto;flex-wrap:wrap;padding:10px 12px;gap:8px 12px}
+  .logo{font-size:17px}
+  .userchip{margin-left:auto;gap:8px}
+  .userchip .avatar{width:26px;height:26px;font-size:11px}
+  nav{order:3;width:100%;margin-left:0;display:flex;gap:4px}
+  nav button{flex:1;padding:9px 2px;font-size:11px;letter-spacing:.2px;white-space:nowrap;text-align:center}
+
+  main{padding:20px 14px 60px}
+  h1{font-size:22px}
+  .sub{margin-bottom:18px}
+  .card{padding:16px}
+  .tag-list{grid-template-columns:1fr}
+  .asset-tag .actions{flex-wrap:wrap}
+  .scan-sim{align-items:stretch}
+  .scan-sim .btn{width:100%;justify-content:center}
+  .public-hero{padding:20px 18px}
+  .public-hero h1{font-size:21px}
+  .toast{max-width:calc(100vw - 32px);text-align:center;font-size:13px}
+  table{font-size:13px}
+  th,td{padding:8px 7px}
+}
+
+@media(max-width:380px){
+  .logo{font-size:15px}
+  nav button{font-size:10px}
+  .login-card{padding:28px 20px 24px}
+}
